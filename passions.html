@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Soccer — The World's Game</title>
+		<link rel="stylesheet" href="styles.css">
+		<style>
+			body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; line-height:1.6; margin:0; padding:0; color:#111; }
+			.container { max-width:900px; margin:2rem auto; padding:1rem; }
+			header { text-align:center; margin-bottom:1.5rem; }
+			h1 { margin:.25rem 0; font-size:2rem; }
+			.lead { color:#333; max-width:70ch; margin:0.5rem auto; }
+			section { margin:1.25rem 0; }
+			.players { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1rem; align-items:start; margin-top:0.5rem; }
+			.players figure { margin:0; background:#f73131; padding:0.5rem; text-align:center; border-radius:6px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+			.players img { width:100%; height:auto; display:block; border-radius:4px; }
+			.players figcaption { font-size:0.9rem; color:#444; margin-top:0.5rem; }
+			.events { display:grid; gap:1rem; grid-template-columns:1fr; }
+			.event { border-left:4px solid #0b6; padding:0.75rem 1rem; background:#fbfbfb; }
+			.muted { color:#555; font-size:0.95rem; }
+			footer { text-align:center; margin-top:2rem; color:#666; font-size:0.9rem; }
+			
+			.bottom-anchor-container { text-align:center; margin:1.25rem 0 2rem 0; }
+			.bottom-anchor { color:#0b6; font-weight:700; text-decoration:none; font-size:1rem; }
+			.bottom-anchor:hover { text-decoration:underline; }
+		</style>
+	</head>
+	<body>
+		<nav class="top-nav">
+			<div class="nav-container">
+				<a class="nav-btn" href="index.html">Home</a>
+				<a class="nav-btn" href="passions.html">Passions</a>
+				<a class="nav-btn" href="fungame.html">Fun Game</a>
+			</div>
+		</nav>
+
+		<div class="container">
+			<header>
+				<h1>Soccer — The World's Game</h1>
+				<p class="lead">Simple, global, and endlessly thrilling — soccer unites billions and creates moments that last forever.</p>
+			</header>
+
+			<section id="players">
+				<h2>Three Icons</h2>
+				<div class="players single-player">
+					<figure>
+						<img src="data:image/jpeg;base64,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" alt="Ronaldo, Messi, and Pelé combined image">
+						<figcaption>Ronaldo, Messi, and Pelé — combined image (embedded).</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section id="why-soccer">
+				<h2>Why Soccer Is the Best Sport</h2>
+				<p>Soccer (also known as football in most countries) combines accessibility, artistry, and drama in a way few sports can match. A ball, an open space, and a few friends are enough to start a match anywhere — from city streets to deserts and seaside pitches. Its global reach, passionate fan culture, and nonstop action make it uniquely capable of bringing people together across language, culture, and generation.</p>
+				<ul>
+					<li><strong>Universal & Accessible:</strong> Minimal equipment and simple rules let people of all ages play almost anywhere.</li>
+					<li><strong>Beautiful Simplicity:</strong> Tactics and individual skill flourish within a simple framework — 90 minutes, two goals, endless creativity.</li>
+					<li><strong>Global Passion:</strong> From local clubs to national teams, matches carry intense emotional weight and community identity.
+						<ul>
+							<li><strong>Brazil:</strong> Football is a national identity — famed for creative flair and deep fan culture.</li>
+							<li><strong>England:</strong> The modern game was codified here; passionate club rivalries and historic traditions thrive.</li>
+							<li><strong>Argentina:</strong> Intense national pride, legendary players, and emotional World Cup moments define the sport's place in society.</li>
+						</ul>
+					</li>
+					<li><strong>Moments & Stories:</strong> Iconic goals, underdog triumphs, and vivid rivalries create memories that last a lifetime.</li>
+				</ul>
+			</section>
+
+			<section id="upcoming-world-cup">
+				<h2>Upcoming World Cup</h2>
+				<p class="muted">Next major men's tournament:</p>
+				<p>The next FIFA Men's World Cup will be held in 2026 across the United States, Canada, and Mexico. The tournament expands to 48 teams, promising more matches, more drama, and broader representation from around the globe. Expect electric stadium atmospheres, a festival of cultures, and a showcase of the world's best players and rising stars.</p>
+				<p class="muted">Tip: check official FIFA channels for dates, host cities, and qualification updates.</p>
+			</section>
+
+			<section id="historical-events">
+				<h2>Three Defining Historical Events</h2>
+				<div class="events">
+					<article class="event">
+						<h3>1. The First World Cup (1930)</h3>
+						<p>FIFA organized the inaugural World Cup in Uruguay in 1930. It marked the first global tournament for national teams and set the stage for football's premier international competition. Uruguay, already Olympic champions, hosted and won the tournament, establishing early traditions of World Cup passion and pageantry.</p>
+					</article>
+
+					<article class="event">
+						<h3>2. The Maracanazo (1950)</h3>
+						<p>At the 1950 World Cup final stage in Brazil, Uruguay defeated Brazil in the decisive match at the Maracanã Stadium in Rio de Janeiro — a seismic upset known as the "Maracanazo." The result shocked the host nation and became one of football's most storied, emotional moments, illustrating how sport can break and remake national narratives overnight.</p>
+					</article>
+
+					<article class="event">
+						<h3>3. Maradona's 1986 World Cup ("Hand of God" and "Goal of the Century")</h3>
+						<p>Argentina's Diego Maradona produced one of the most controversial and brilliant performances in World Cup history during the 1986 quarter-final versus England. He scored first with the infamous "Hand of God" and then followed with the "Goal of the Century," dribbling past multiple opponents. These moments captured the complexity of genius, controversy, and folklore in soccer.</p>
+					</article>
+				</div>
+			</section>
+
+			<section id="get-involved">
+				<h2>Get Involved</h2>
+				<p>Whether you want to play, coach, or spectate, soccer welcomes you. Find a local club or pickup game, watch a match live or on TV, and join the conversation — the sport's life is in its communities.</p>
+			</section>
+		</div>
+
+		<div class="bottom-anchor-container">
+			<a class="bottom-anchor" href="#">"football is life"</a>
+		</div>
+
+        <div class='tableauPlaceholder' id='viz1765487414874' style='position: relative'><noscript><a href='#'><img alt='World Cup ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;AH&#47;AHistoryoftheWorldCup&#47;WorldCup&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='AHistoryoftheWorldCup&#47;WorldCup' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;AH&#47;AHistoryoftheWorldCup&#47;WorldCup&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1765487414874');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='1200px';vizElement.style.height='4927px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        <iframe class=centered height="315" src="https://www.youtube.com/embed/kqphejRKaU0?si=CO39ye-fj4nKbkqS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+	</body>
+</html>

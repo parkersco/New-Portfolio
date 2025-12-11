@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Colorful Word Search</title>
+  <style>
+    :root {
+      --bg1: #ffecd2;
+      --bg2: #fcb69f;
+      --bg3: #c3cfe2;
+      --bg4: #f6d365;
+      --bg5: #fda085;
+      --accent1: #ff6b6b;
+      --accent2: #4ecdc4;
+      --accent3: #1a535c;
+      --accent4: #ffe66d;
+      --accent5: #ff9ff3;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg3)),
+                  linear-gradient(135deg, var(--bg4), var(--bg2));
+      font-family: "Trebuchet MS", "Verdana", system-ui, sans-serif;
+      color: #222;
+    }
+
+    .wrapper {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px 24px 24px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      max-width: 800px;
+      width: 95%;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 6px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      color: var(--accent3);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      color: #555;
+    }
+
+    .info-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .category-label {
+      font-weight: bold;
+      color: var(--accent1);
+    }
+
+    button {
+      border: none;
+      background: linear-gradient(135deg, var(--accent2), var(--accent5));
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      border: 2px solid var(--accent3);
+      background: #222;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .cell {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s, color 0.15s, transform 0.1s;
+      background-color: #333;
+      color: #f8f8f8; /* all letters same color */
+    }
+
+
+
+    .cell.selected {
+      background-color: var(--accent2);
+      color: #102a43;
+      transform: scale(1.05);
+    }
+
+    .cell.found {
+      background-color: var(--accent1);
+      color: #fff;
+    }
+
+    .word-list {
+      background: linear-gradient(135deg, #ffffff, #f1f9ff);
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .word-list h2 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--accent3);
+    }
+
+    ul.words {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 0.85rem;
+    }
+
+    ul.words li {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(26, 83, 92, 0.05);
+      border: 1px solid rgba(26, 83, 92, 0.12);
+    }
+
+    ul.words li.found {
+      background: var(--accent1);
+      color: #fff;
+      border-color: transparent;
+      text-decoration: line-through;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      text-align: center;
+      color: #666;
+    }
+
+    @media (max-width: 700px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-container">
+      <a class="nav-btn" href="index.html">Home</a>
+      <a class="nav-btn" href="passions.html">Passions</a>
+      <a class="nav-btn" href="fungame.html">Fun Game</a>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+    <h1>Super Ultra Fun Word Search</h1>
+    <div class="subtitle">Find all the hidden words in the grid. Click letters to highlight a word, then click again to reset.</div>
+
+    <div class="info-bar">
+      <div>Theme: <span id="category" class="category-label"></span></div>
+      <div><button id="newGameBtn">New Puzzle</button></div>
+    </div>
+
+    <div class="game-layout">
+      <div id="grid" class="grid" aria-label="word search grid"></div>
+
+      <div class="word-list">
+        <h2>Words to Find</h2>
+        <ul id="wordList" class="words"></ul>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Letters and words are auto-generated each time for a fresh puzzle experience.[web:68]
+    </div>
+  </div>
+
+  <script>
+    const GRID_SIZE = 15;
+
+    const SUBJECTS = [
+      {
+        category: "Colors",
+        words: ["RED","BLUE","GREEN","YELLOW","PURPLE","ORANGE","PINK","BLACK","WHITE","BROWN"]
+      },
+      {
+        category: "Mammals",
+        words: ["TIGER","WHALE","PANDA","GIRAFFE","MONKEY","RABBIT","HORSE","LION","ZEBRA","DOLPHIN"]
+      },
+      {
+        category: "Fruits",
+        words: ["APPLE","BANANA","ORANGE","MANGO","PEACH","GRAPE","KIWI","LEMON","CHERRY","PAPAYA"]
+      },
+      {
+        category: "Popular Brands",
+        words: ["NIKE","APPLE","GOOGLE","AMAZON","COCA","SONY","DISNEY","TESLA","ADIDAS","SAMSUNG"]
+      },
+      {
+        category: "Ocean Things",
+        words: ["CORAL","SHARK","DOLPHIN","SEAWEED","OCTOPUS","CRAB","FISH","REEF","WAVES","SHELL"]
+      }
+    ];
+
+    const gridElement = document.getElementById("grid");
+    const wordListElement = document.getElementById("wordList");
+    const categoryElement = document.getElementById("category");
+    const newGameBtn = document.getElementById("newGameBtn");
+
+    let grid = [];
+    let placedWords = [];
+    let selectedCells = [];
+    let foundWords = new Set();
+
+    function emptyGrid() {
+      grid = Array.from({ length: GRID_SIZE }, () =>
+        Array.from({ length: GRID_SIZE }, () => ({
+          letter: "",
+          wordId: null
+        }))
+      );
+    }
+
+    function randomChoice(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function directions() {
+      return [
+        { dx: 1, dy: 0 },
+        { dx: -1, dy: 0 },
+        { dx: 0, dy: 1 },
+        { dx: 0, dy: -1 },
+        { dx: 1, dy: 1 },
+        { dx: -1, dy: -1 },
+        { dx: 1, dy: -1 },
+        { dx: -1, dy: 1 }
+      ];
+    }
+
+    function canPlace(word, row, col, dir) {
+      const len = word.length;
+      const endRow = row + dir.dy * (len - 1);
+      const endCol = col + dir.dx * (len - 1);
+
+      if (
+        endRow < 0 || endRow >= GRID_SIZE ||
+        endCol < 0 || endCol >= GRID_SIZE
+      ) {
+        return false;
+      }
+
+      for (let i = 0; i < len; i++) {
+        const r = row + dir.dy * i;
+        const c = col + dir.dx * i;
+        const cell = grid[r][c];
+
+        if (cell.letter && cell.letter !== word[i]) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function placeWord(word, wordIndex) {
+      const maxAttempts = 200;
+      const dirs = directions();
+
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        const dir = randomChoice(dirs);
+        const row = Math.floor(Math.random() * GRID_SIZE);
+        const col = Math.floor(Math.random() * GRID_SIZE);
+
+        if (!canPlace(word, row, col, dir)) continue;
+
+        for (let i = 0; i < word.length; i++) {
+          const r = row + dir.dy * i;
+          const c = col + dir.dx * i;
+          grid[r][c].letter = word[i];
+          grid[r][c].wordId = wordIndex;
+        }
+
+        placedWords.push({
+          word,
+          wordIndex
+        });
+        return true;
+      }
+      return false;
+    }
+
+    function fillRandomLetters() {
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (!grid[r][c].letter) {
+            grid[r][c].letter =
+              alphabet[Math.floor(Math.random() * alphabet.length)];
+          }
+        }
+      }
+    }
+
+    function renderGrid() {
+      gridElement.innerHTML = "";
+      gridElement.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 1fr)`;
+
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const cellDiv = document.createElement("div");
+          cellDiv.className = "cell";
+          if (grid[r][c].wordId !== null) {
+            cellDiv.classList.add("in-word");
+          }
+          cellDiv.textContent = grid[r][c].letter;
+          cellDiv.dataset.row = r;
+          cellDiv.dataset.col = c;
+
+          cellDiv.addEventListener("click", () => handleCellClick(cellDiv));
+          gridElement.appendChild(cellDiv);
+        }
+      }
+    }
+
+    function renderWordList(words) {
+      wordListElement.innerHTML = "";
+      words.forEach((w, idx) => {
+        const li = document.createElement("li");
+        li.textContent = w;
+        li.dataset.wordIndex = idx;
+        wordListElement.appendChild(li);
+      });
+    }
+
+    function clearSelections() {
+      selectedCells = [];
+      document
+        .querySelectorAll(".cell.selected")
+        .forEach(el => el.classList.remove("selected"));
+    }
+
+    function handleCellClick(cellDiv) {
+      const row = parseInt(cellDiv.dataset.row, 10);
+      const col = parseInt(cellDiv.dataset.col, 10);
+
+      if (cellDiv.classList.contains("found")) {
+        return;
+      }
+
+      const existingIndex = selectedCells.findIndex(
+        c => c.row === row && c.col === col
+      );
+      if (existingIndex >= 0) {
+        clearSelections();
+        return;
+      }
+
+      selectedCells.push({ row, col, el: cellDiv });
+      cellDiv.classList.add("selected");
+
+      selectedCells.sort((a, b) =>
+        a.row === b.row ? a.col - b.col : a.row - b.row
+      );
+
+      const letters = selectedCells
+        .map(c => grid[c.row][c.col].letter)
+        .join("");
+
+      checkSelection(letters);
+    }
+
+    function checkSelection(letters) {
+      const forwardMatchIndex = placedWords.findIndex(
+        pw => pw.word === letters && !foundWords.has(pw.wordIndex)
+      );
+      const reversed = letters.split("").reverse().join("");
+      const reverseMatchIndex = placedWords.findIndex(
+        pw => pw.word === reversed && !foundWords.has(pw.wordIndex)
+      );
+
+      let match = forwardMatchIndex >= 0 ? placedWords[forwardMatchIndex] : null;
+      if (!match && reverseMatchIndex >= 0) {
+        match = placedWords[reverseMatchIndex];
+      }
+
+      if (match) {
+        selectedCells.forEach(c => {
+          c.el.classList.remove("selected");
+          c.el.classList.add("found");
+        });
+        foundWords.add(match.wordIndex);
+
+        const wordItem = wordListElement.querySelector(
+          `li[data-word-index="${match.wordIndex}"]`
+        );
+        if (wordItem) wordItem.classList.add("found");
+
+        selectedCells = [];
+      }
+    }
+
+    function newGame() {
+      const subject = randomChoice(SUBJECTS);
+      categoryElement.textContent = subject.category;
+      emptyGrid();
+      placedWords = [];
+      foundWords.clear();
+      selectedCells = [];
+
+      subject.words.forEach((w, idx) => {
+        placeWord(w.toUpperCase(), idx);
+      });
+
+      fillRandomLetters();
+      renderGrid();
+      renderWordList(subject.words.map(w => w.toUpperCase()));
+    }
+
+    newGameBtn.addEventListener("click", newGame);
+
+    newGame();
+  </script>
+</body>
+</html>
+
